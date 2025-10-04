@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Block } from '@/lib/mock-data';
 
 export default function BlocksTable() {
@@ -67,10 +68,12 @@ export default function BlocksTable() {
             </span>
             Latest Blocks
           </h2>
-          <div className="flex items-center space-x-2 px-3 py-1 bg-emerald-50 border border-emerald-200">
-            <div className="w-1.5 h-1.5 bg-emerald-500 animate-pulse"></div>
-            <span className="text-xs font-semibold text-emerald-700">Live</span>
-          </div>
+          <Link
+            href="/blocks"
+            className="px-4 py-2 bg-[#f4b728] text-white text-sm font-semibold hover:bg-[#e09700] transition-colors"
+          >
+            View All →
+          </Link>
         </div>
       </div>
       <div className="overflow-x-auto">
@@ -102,9 +105,12 @@ export default function BlocksTable() {
               >
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="flex flex-col">
-                    <div className="text-base font-display font-bold text-[#f4b728]">
+                    <Link 
+                      href={`/blocks/${block.height}`}
+                      className="text-base font-display font-bold text-[#f4b728] hover:text-[#e09700] transition-colors"
+                    >
                       #{block.height}
-                    </div>
+                    </Link>
                     <div className="text-xs text-slate-400 mt-0.5">
                       {formatTime(block.timestamp)}
                     </div>

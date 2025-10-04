@@ -23,9 +23,8 @@ async function retryWithBackoff<T>(
       // If it's a rate limit error (429) or network error, retry
       if (error.response?.status === 429 || error.code === 'ECONNREFUSED' || error.code === 'ETIMEDOUT') {
         if (attempt < maxRetries - 1) {
-          // Random delay between 1-5 seconds
-          const delay = 1000 + Math.random() * 4000;
-          console.log(`Retry attempt ${attempt + 1}/${maxRetries} after ${Math.round(delay)}ms...`);
+          const delay = 1000;
+          console.log(`Retry attempt ${attempt + 1}/${maxRetries} after ${delay}ms...`);
           await sleep(delay);
           continue;
         }

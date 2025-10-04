@@ -1,30 +1,32 @@
 'use client';
 
-import { useState } from 'react';
 import BlocksTable from '@/components/BlocksTable';
 import TransactionsTable from '@/components/TransactionsTable';
 import StatsCards from '@/components/StatsCards';
 import TokenEconomics from '@/components/TokenEconomics';
+import SearchBar from '@/components/SearchBar';
 
 export default function Home() {
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      // TODO: Implement search functionality
-      console.log('Searching for:', searchQuery);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#f8f5f0]">
       {/* Combined Header + Hero Section */}
-      <header className="bg-[#3d1f47] text-white">
-        {/* Top Navigation */}
-        <div className="border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-16">
+      <header 
+        className="bg-[#3d1f47] text-white relative"
+        style={{
+          backgroundImage: 'url(/assets/zcash-pattern.png)',
+          backgroundRepeat: 'repeat',
+          backgroundSize: 'auto',
+        }}
+      >
+        {/* Overlay for better text readability */}
+        <div className="absolute inset-0 bg-[#3d1f47]/80"></div>
+        
+        {/* Content */}
+        <div className="relative z-10">
+          {/* Top Navigation */}
+          <div className="border-b border-white/10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-16">
               {/* Logo */}
               <div className="flex items-center space-x-3">
                 <div className="flex items-center justify-center w-10 h-10 bg-[#f4b728]">
@@ -53,25 +55,10 @@ export default function Home() {
             </p>
 
             {/* Search Bar */}
-            <form onSubmit={handleSearch} className="relative max-w-2xl mx-auto">
-              <div className="flex items-center bg-white">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by block height, hash, transaction, or address..."
-                  className="flex-1 px-6 py-4 text-slate-900 placeholder-slate-400 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="px-8 py-4 bg-[#f4b728] text-white font-semibold hover:bg-[#e09700] transition-colors"
-                >
-                  Search
-                </button>
-              </div>
-            </form>
+            <SearchBar variant="hero" />
           </div>
         </div>
+      </div>
       </header>
 
       {/* Main Content */}

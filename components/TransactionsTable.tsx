@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Transaction } from '@/lib/mock-data';
 
 export default function TransactionsTable() {
@@ -52,10 +53,12 @@ export default function TransactionsTable() {
             </span>
             Latest Transactions
           </h2>
-          <div className="flex items-center space-x-2 px-3 py-1 bg-emerald-50 border border-emerald-200">
-            <div className="w-1.5 h-1.5 bg-emerald-500 animate-pulse"></div>
-            <span className="text-xs font-semibold text-emerald-700">Live</span>
-          </div>
+          <Link
+            href="/transactions"
+            className="px-4 py-2 bg-[#f4b728] text-white text-sm font-semibold hover:bg-[#e09700] transition-colors"
+          >
+            View All →
+          </Link>
         </div>
       </div>
       <div className="overflow-x-auto">
@@ -87,12 +90,18 @@ export default function TransactionsTable() {
               >
                 <td className="px-6 py-4">
                   <div className="flex flex-col">
-                    <div className="text-sm font-mono text-slate-600">
+                    <Link
+                      href={`/tx/${tx.hash}`}
+                      className="text-sm font-mono text-[#f4b728] hover:text-[#e09700] font-medium transition-colors"
+                    >
                       {formatHash(tx.hash)}
-                    </div>
-                    <div className="text-xs text-slate-400 mt-0.5">
+                    </Link>
+                    <Link
+                      href={`/blocks/${tx.blockHeight}`}
+                      className="text-xs text-slate-400 hover:text-[#f4b728] mt-0.5 transition-colors"
+                    >
                       Block #{tx.blockHeight}
-                    </div>
+                    </Link>
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">

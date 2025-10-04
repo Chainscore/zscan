@@ -54,7 +54,7 @@ export default function TokenEconomics() {
   return (
     <div className="bg-gradient-to-r from-[#3d1f47] via-[#4a2555] to-[#3d1f47] p-8">
       <div className="flex items-center gap-3 mb-8">
-        <div className="flex items-center justify-center w-10 h-10 bg-[#f4b728] rounded">
+        <div className="flex items-center justify-center w-10 h-10 bg-[#f4b728]">
           <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
@@ -74,7 +74,7 @@ export default function TokenEconomics() {
             {data?.market_price_usd ? `$${data.market_price_usd.toFixed(2)}` : <span className="text-white/40">...</span>}
           </div>
           {data?.market_price_usd_change_24h_percentage !== undefined && (
-            <div className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold ${
+            <div className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold ${
               data.market_price_usd_change_24h_percentage >= 0 
                 ? 'bg-green-500/20 text-green-300' 
                 : 'bg-red-500/20 text-red-300'

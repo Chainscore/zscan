@@ -5,16 +5,24 @@ import { transformBlock } from '@/lib/transforms';
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
-    const count = Math.min(parseInt(searchParams.get('count') || '5'), 5); // Max 5 blocks
+    const count = parseInt(searchParams.get('count') || '5');
+    const from = searchParams.get('from'); // Starting block height
+    
+    // Limit to prevent abuse
+    const maxCount = from ? 100 : 5; // Allow more for pagination, but less for home page
+    const limitedCount = Math.min(count, maxCount);
     
     // Get current block height (cached for 30s)
     const currentHeight = await getBlockCount();
     
-    // Fetch blocks - limit to 5 to reduce API calls
+    // Determine starting height
+    const startHeight = from ? parseInt(from) : currentHeight;
+    
+    // Fetch blocks
     const blocks = [];
     
-    for (let i = 0; i < count; i++) {
-      const height = currentHeight - i;
+    for (let i = 0; i < limitedCount; i++) {
+      const height = startHeight - i;
       if (height < 0) break;
       
       try {
