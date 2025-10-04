@@ -92,7 +92,7 @@ export async function GET(
       });
 
       // Sort by timestamp (newest first)
-      transactions.sort((a, b) => b.timestamp - a.timestamp);
+      transactions.sort((a: any, b: any) => b.timestamp - a.timestamp);
 
       return NextResponse.json({
         address,
